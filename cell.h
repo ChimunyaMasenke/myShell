@@ -19,6 +19,7 @@
 #define RED   "\033[1;31m"
 #define RST   "\033[0m"
 
+char *cell_read_line(void);
 void Getcwd(char *, size_t);
 void printBunner ();
 

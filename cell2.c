@@ -1,6 +1,6 @@
 #include "cell.h"
 
-int main(/*int ac, char **av*/void){
+int main(int ac, char **av){
     char *line;
     printBunner();
     //REPL

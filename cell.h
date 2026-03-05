@@ -4,6 +4,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+#include <string.h>
 
 /*
 ** ANSI Color codes for terminal output formating:
@@ -18,10 +19,14 @@
 #define C   "\033[1;36m"
 #define RED   "\033[1;31m"
 #define RST   "\033[0m"
+#define DEL "\n\t \v\f\r"
 
 char *cell_read_line(void);
 void Getcwd(char *, size_t);
 void printBunner ();
+void *Malloc(size_t);
+void *Realloc(void *, size_t);
+char **cell_plit_line(char *);
 
 #endif
 

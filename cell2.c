@@ -6,7 +6,7 @@ int main(int ac, char **av){
     //REPL
     //READ->EVALUATE->PRINT/EXECUTE->LOOP
 
-    while(line == cell_read_line()){
+    while((line = cell_read_line()) != NULL){
         printf("%s\n", line); //TODO
         
         //2) get tokens gettok

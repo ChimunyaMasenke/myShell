@@ -36,17 +36,16 @@ char *cell_read_line(void) {
   buf = NULL;
 
   Getcwd(cwd, sizeof(cwd));
-  printf(C "🇿🇲%s🇿🇲" RST "$>", cwd);
-
-  printf("[$>");
+  printf(C "%s" RST "$->", cwd);
 
   if (getline(&buf, &bufsize, stdin) == -1) {
     free(buf);
     buf = NULL;
-    if (feof(stdin))
+    if (feof(stdin)) //If the user hits Ctrl+D (EOF).
       printf(RED "[EOF]" RST);
     else
       printf(RED "Getline failed" RST);
+    exit(EXIT_FAILURE);
     // printf("%s\n", buf); //TODO
   }
   return buf;

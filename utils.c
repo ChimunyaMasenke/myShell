@@ -1,14 +1,13 @@
 #include "cell.h"
 
-//WRAPPERS
+// WRAPPERS
 
-void Getcwd(char *buf, size_t size){
-    if(NULL == getcwd(buf, size))
-        perror(RED"getcwd FAILED"RST);
-
+void Getcwd(char *buf, size_t size) { // Get current working directory
+  if (NULL == getcwd(buf, size))
+    perror(RED "getcwd FAILED" RST);
 }
 
-void *Malloc(size_t size) {
+void *Malloc(size_t size) { // Safe memory allocation
   void *ptr;
 
   if (size == 0)
@@ -21,7 +20,7 @@ void *Malloc(size_t size) {
   return (ptr);
 }
 
-void *Realloc(void *ptr, size_t size) {
+void *Realloc(void *ptr, size_t size) { // Safe reallocation
   void *new_ptr = realloc(ptr, size);
 
   if (!new_ptr && size != 0) {

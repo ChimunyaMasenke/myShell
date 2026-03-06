@@ -1,2 +1,9 @@
 cell.c
 one_use_shell
+cell2
+
+#Ignore all compiled files
+*.o
+*.out
+*.bin
+*.exe

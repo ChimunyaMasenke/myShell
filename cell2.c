@@ -1,12 +1,5 @@
 #include "cell.h"
 
-t_builtin g_builtin[] = {
-    //{.builtin_name="echo", .foo=cell_echo};
-    //{.builtin_name="env", .foo=cell_env};
-    {.builtin_name = "exit", .foo = cell_exit},
-    {.builtin_name = NULL},
-};
-
 int main(int ac, char **av) {
   char *line;
   char **args;
@@ -36,87 +29,4 @@ int main(int ac, char **av) {
     free(args);
   }
   return EXIT_SUCCESS;
-}
-
-void printBunner() {
-  printf(G
-         "  /$$$$$$  /$$$$$$$$ /$$       /$$             /$$    /$$   /$$\n"
-         " /$$__  $$| $$_____/| $$      | $$            | $$   | $$ /$$$$\n"
-         "| $$  \\__/| $$      | $$      | $$            | $$   | $$|_  $$\n"
-         "| $$      | $$$$$   | $$      | $$            |  $$ / $$/  | $$\n"
-         "| $$      | $$__/   | $$      | $$            \\  $$ $$/    | $$\n"
-         "| $$    $$| $$      | $$      | $$             \\  $$$/     | $$\n"
-         "|  $$$$$$/| $$$$$$$$| $$$$$$$$| $$$$$$$$        \\  $/     /$$$$$$\n"
-         "\\______/ |________/|________/|________/         \\_/     "
-         "|______/\n" RST);
-}
-
-char *cell_read_line(void) {
-  char *buf;
-  size_t bufsize;
-  char cwd[BUFSIZ];
-
-  buf = NULL;
-
-  Getcwd(cwd, sizeof(cwd));
-  printf(C "🇿🇲%s🇿🇲" RST "$>", cwd);
-
-  printf("[$>");
-
-  if (getline(&buf, &bufsize, stdin) == -1) {
-    free(buf);
-    buf = NULL;
-    if (feof(stdin))
-      printf(RED "[EOF]" RST);
-    else
-      printf(RED "Getline failed" RST);
-    // printf("%s\n", buf); //TODO
-  }
-  return buf;
-}
-
-void *Malloc(size_t size) {
-  void *ptr;
-
-  if (size == 0)
-    return (NULL);
-  ptr = malloc(size);
-  if (!ptr) {
-    perror(RED "Malloc failed" RST);
-    exit(EXIT_FAILURE);
-  }
-  return (ptr);
-}
-
-void *Realloc(void *ptr, size_t size) {
-  void *new_ptr = realloc(ptr, size);
-
-  if (!new_ptr && size != 0) {
-    perror(RED "Realloc failed" RST);
-    exit(EXIT_FAILURE);
-  }
-  return (new_ptr);
-}
-/*
- * is a builtin?
- *    call it
- *       -echo
- *       -env
- *       -exit
- *
- *  else ->fork+execvp+wait
- */
-void cell_exec(char **args) {
-  int i = 0;
-  const char *curr;
-
-  while ((curr = g_builtin[i].builtin_name)) {
-    if (!strcmp(curr, args[0])) {
-      g_builtin[i].foo(args); // TODO
-      return;
-      ++i;
-    }
-    ++i;
-  }
-  // cell_launch(args); //fork->exec //TODO
 }

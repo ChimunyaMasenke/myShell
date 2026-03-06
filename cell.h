@@ -26,9 +26,11 @@ typedef struct s_builtin {
   int (*foo)(char **);
 } t_builtin;
 
+extern t_builtin g_builtin[];
+
 char *cell_read_line(void);
 void Getcwd(char *, size_t);
-void printBunner ();
+void printBunner();
 void *Malloc(size_t);
 void *Realloc(void *, size_t);
 char **cell_plit_line(char *);

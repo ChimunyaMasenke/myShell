@@ -16,15 +16,20 @@ The project is built with modularity in mind, separating different responsibilit
 To compile the shell, run the following command to link all the C files:
 
 ```bash
-gcc cell2.c utils.c parser.c builtIn.c ui_comp.c exec.c -o cell2
+gcc *.c -o myShell
 ```
 
 ## Running
 After compiling, simply run the generated executable:
 
 ```bash
-./cell2
+./myShell
 ```
+
+## Features
+- **External Commands**: Executes external commands using `fork`, `execvp`, and `wait`.
+- **Built-in Commands**: Supports running internal shell commands (e.g., `exit`).
+
 ## Future Improvements
 - [ ] Implement `echo` built-in command.
 - [ ] Implement `env` built-in command.

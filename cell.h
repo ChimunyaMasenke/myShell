@@ -20,11 +20,17 @@
 #define RED "\033[1;31m"
 #define RST "\033[0m"
 #define DEL "\n\t \v\f\r"
+#define CELL_Jr 0
+#define EX_OSERR 71
+#define EX_UNAVAILABLE 69
+#define WEXITSTATUS(x) ((_W_INT(x) >> 8) & 0x000000ff)
 
 typedef struct s_builtin {
   const char *builtin_name;
   int (*foo)(char **);
 } t_builtin;
+
+extern int status;
 
 extern t_builtin g_builtin[];
 
@@ -37,5 +43,10 @@ char **cell_plit_line(char *);
 void cell_exec(char **);
 int cell_exit(char **);
 void dbzSpinnerLoading();
+int cell_env(char **);
+void cell_launch(char **);
+pid_t Fork(void);
+void Execvp(const char *, char *const argv[]);
+pid_t Wait(int *);
 
 #endif

@@ -29,3 +29,18 @@ void *Realloc(void *ptr, size_t size) { // Safe reallocation
   }
   return (new_ptr);
 }
+
+pid_t Wait(int *status){
+  pid_t result;
+
+  if(!status) {
+    fprintf(stderr, RED"Wait: status argument required\n"RST);
+    return (-1);
+  }
+  result = wait(status);
+  if(result == -1)
+    perror(RED"Wait failed"RST);
+  if(WIFEXITED(*status))
+    *status = WEXITSTATUS(*status);
+  return (result);
+}
